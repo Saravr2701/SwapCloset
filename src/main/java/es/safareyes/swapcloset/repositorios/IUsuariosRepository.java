@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 
 public interface IUsuariosRepository extends JpaRepository<Usuario, Integer> {
-
+    Usuario findUsuarioByNombreUsuEqualsIgnoreCase(String username);
 }
