@@ -3,6 +3,7 @@ package es.safareyes.swapcloset.service;
 import es.safareyes.swapcloset.dto.LoginDTO;
 import es.safareyes.swapcloset.dto.TokenDTO;
 import es.safareyes.swapcloset.dto.UsuarioDTO;
+import es.safareyes.swapcloset.exception.EmailExistente;
 import es.safareyes.swapcloset.exception.FechaNoValida;
 import es.safareyes.swapcloset.exception.UsuarioExistente;
 import es.safareyes.swapcloset.mapper.UsuarioMapper;
@@ -53,6 +54,11 @@ public class UsuarioAplicacionService implements UserDetailsService {
             throw new UsuarioExistente("El usuario ya existe");
         }
 
+        if (perfilRepository.existsByEmailIgnoreCase(dto.email())) {
+
+            throw new EmailExistente("El correo electrónico indicado ya está registrado");
+        }
+
         if (dto.fechaNacimiento().isAfter(LocalDate.now().minusYears(16))) {
             throw new FechaNoValida("Debes tener al menos 16 años para registrarte");
         }
@@ -86,13 +92,17 @@ public class UsuarioAplicacionService implements UserDetailsService {
     }
 
     public TokenDTO login (LoginDTO dto){
-        Usuario usuario = repository.findUsuarioByNombreusuEqualsIgnoreCase(dto.nombreUsu());
+        Usuario usuario = repository.findUsuarioByNombreusuIgnoreCase(dto.nombreUsu());
 
         if (usuario == null) {
             throw new BadCredentialsException("El usuario o la contraseña son incorrectos");
         }
 
         if(usuario != null){
+            if (!usuario.isEnabled()) {
+                throw new BadCredentialsException("La cuenta se encuentra desactivada");
+            }
+
             if(passwordEncoder.matches(dto.contrasena(), usuario.getPassword())){
                 String token = jwt.generar(usuario);
 

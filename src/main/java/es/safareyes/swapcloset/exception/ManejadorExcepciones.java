@@ -158,6 +158,12 @@ public class ManejadorExcepciones {
                 e.getMessage());
     }
 
+    @ExceptionHandler(EmailExistente.class)
+    public ProblemDetail EmailExistente(EmailExistente e) {
+        return construir(HttpStatus.valueOf(409), "El email ya existe en la base de datos",
+                e.getMessage());
+    }
+
     //Para mostrar mensaje de error bonito cuando se realiza la validación en el DTO
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail validarCampos(MethodArgumentNotValidException e) {

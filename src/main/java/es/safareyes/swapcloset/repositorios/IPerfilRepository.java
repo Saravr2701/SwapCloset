@@ -2,6 +2,9 @@ package es.safareyes.swapcloset.repositorios;
 
 import es.safareyes.swapcloset.dto.PerfilesAfinesDTO;
 import es.safareyes.swapcloset.modelos.Perfil;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -67,4 +70,6 @@ public interface IPerfilRepository extends JpaRepository<Perfil, Integer> {
             " FROM Perfil p " +
             "WHERE p.usuario.idUsuario = :idUsuario")
     String obtenerNombreCorto(@Param("idUsuario") Integer idUsuario);
+
+    boolean existsByEmailIgnoreCase(@NotBlank @Email @Size(max = 150) String email);
 }

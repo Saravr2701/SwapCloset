@@ -10,4 +10,5 @@ public interface IPerfilService {
     void modificarPerfil(Integer idUsuario, ModificarPerfilDTO modificarPerfilDTO);
     VisualizarPerfilDTO visualizarPerfil(Integer id);
     List<PerfilesAfinesDTO> perfilesAfines(Integer idUsuario);
+    boolean existsByEmailIgnoreCase(String email);
 }
