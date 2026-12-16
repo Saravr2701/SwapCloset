@@ -8,6 +8,8 @@ import es.safareyes.swapcloset.service.IPrendaService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
+import es.safareyes.swapcloset.modelos.Usuario;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Pageable;
@@ -23,8 +25,8 @@ public class PrendaController {
     }
 
     @PostMapping("/crearPrenda")
-    public void crearPrenda (@Valid @RequestBody CrearPrendaDTO dto){
-        prendaService.crearPrenda(dto);
+    public void crearPrenda (@AuthenticationPrincipal Usuario usuario, @Valid @RequestBody CrearPrendaDTO dto){
+        prendaService.crearPrenda(usuario.getIdUsuario(), dto);
     }
 
     @PatchMapping("/eliminarPrendaLogico/{id}")

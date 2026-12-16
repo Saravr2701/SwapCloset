@@ -26,9 +26,15 @@ public class JWTService {
         this.codificador = NimbusJwtEncoder.withSecretKey(clave)
                 .algorithm(MacAlgorithm.HS256)
                 .build();
-        this.decodificador = NimbusJwtDecoder.withSecretKey(clave)
+
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(clave)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
+
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(emisor));
+
+        this.decodificador = decoder;
+
         this.minutos = minutos;
         this.emisor = emisor;
     }

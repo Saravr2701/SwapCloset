@@ -1,6 +1,5 @@
 package es.safareyes.swapcloset.seguridad;
 
-import es.safareyes.swapcloset.mapper.UsuarioMapper;
 import es.safareyes.swapcloset.service.UsuarioAplicacionService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

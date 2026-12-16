@@ -31,7 +31,7 @@ public class PrendaService implements IPrendaService{
     private IPerfilRepository perfilRepository;
     private IUsuariosRepository usuariosRepository;
 
-    public void crearPrenda(CrearPrendaDTO dto){
+    public void crearPrenda(Integer idUsuario, CrearPrendaDTO dto){
         Prenda nuevaPrenda = prendaMapper.toEntity(dto);
 
         if (dto.permiteIntercambio().equals(false) && dto.permitePrestamo().equals(false)){
@@ -50,7 +50,7 @@ public class PrendaService implements IPrendaService{
 
 
         Perfil perfil = perfilRepository
-                .findById(dto.idPerfil())
+                .findByUsuario_IdUsuario(idUsuario)
                 .orElse(null);
 
         if (perfil == null){

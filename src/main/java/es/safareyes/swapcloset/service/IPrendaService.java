@@ -12,7 +12,7 @@ import java.util.List;
 
 public interface IPrendaService {
 
-    void crearPrenda(CrearPrendaDTO dto);
+    void crearPrenda(Integer idUsuario,CrearPrendaDTO dto);
     void eliminarPrendaLogico(Integer idPrenda, Integer idUsuario);
     void modificarPrenda(Integer id, ModificarPrendaDTO dto);
     MostrarDetallesPrendasDTO mostrarDetallesPrenda(Integer id);
