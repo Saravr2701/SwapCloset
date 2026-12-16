@@ -12,6 +12,7 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -36,13 +37,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             Jwt token = jwtService.validar(cabecera.substring(PREFIJO.length()));
             UserDetails detalles = usuarioDetailsService.loadUserByUsername(token.getSubject());
+            if (!detalles.isEnabled()) {
+                throw new DisabledException("La cuenta se encuentra desactivada");
+            }
             var autenticacion = UsernamePasswordAuthenticationToken.authenticated(
                     detalles, null, detalles.getAuthorities());
             autenticacion.setDetails(new WebAuthenticationDetailsSource().buildDetails(peticion));
             SecurityContext contexto = SecurityContextHolder.createEmptyContext();
             contexto.setAuthentication(autenticacion);
             SecurityContextHolder.setContext(contexto);
-        } catch (JwtException | UsernameNotFoundException e) {
+        } catch (JwtException | UsernameNotFoundException | DisabledException e) {
             SecurityContextHolder.clearContext();
             logger.debug("Token rechazado: " + e.getMessage());
         }

@@ -49,6 +49,10 @@ public class SecurityConfig {
                 .addFilterBefore(
                         new JwtAuthenticationFilter(jwtService, usuarioDetailsService),
                         UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(
+                                (request, response, exception) -> response.sendError(401, "No autenticado"))
+                )
                 .build();
     }
 }

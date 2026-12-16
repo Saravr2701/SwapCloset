@@ -2,7 +2,7 @@ package es.safareyes.swapcloset.modelos;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.jspecify.annotations.Nullable;
+import java.time.LocalDateTime;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -38,6 +38,12 @@ public class Usuario implements UserDetails {
     @Column(name = "contrasena",nullable = false, length = 250)
     private String contrasena;
 
+    @Column(name = "activo", nullable = false)
+    private Boolean activo;
+
+    @Column(name = "fecha_alta", nullable = false, updatable = false)
+    private LocalDateTime fechaAlta;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority(this.rol.name()));
@@ -70,6 +76,6 @@ public class Usuario implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
+        return Boolean.TRUE.equals(this.activo);
     }
 }

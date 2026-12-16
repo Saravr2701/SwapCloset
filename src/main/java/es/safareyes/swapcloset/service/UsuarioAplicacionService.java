@@ -58,11 +58,10 @@ public class UsuarioAplicacionService implements UserDetailsService {
         }
 
         Usuario nuevoUsuario = mapper.toEntity(dto);
-
-        nuevoUsuario.setContrasena(
-                passwordEncoder.encode(dto.contrasena()));
-
+        nuevoUsuario.setContrasena(passwordEncoder.encode(dto.contrasena()));
         nuevoUsuario.setRol(RolUsuario.USUARIO);
+        nuevoUsuario.setActivo(true);
+        nuevoUsuario.setFechaAlta(LocalDateTime.now());
 
         repository.save(nuevoUsuario);
 
@@ -103,6 +102,6 @@ public class UsuarioAplicacionService implements UserDetailsService {
             throw new BadCredentialsException("Las contraseñas no coinciden");
         }
 
-        return new TokenDTO("No se ha podido generar el token");
+        throw new BadCredentialsException("No se ha podido generar el token");
     }
 }
