@@ -185,17 +185,12 @@ public class PrendaService implements IPrendaService{
 
         List<Foto> fotosOrdenadas = new ArrayList<>(prenda.getFotos());
 
-        fotosOrdenadas.sort(
-                Comparator.comparing(
-                        Foto::getOrden,
-                        Comparator.nullsLast(Comparator.naturalOrder())
-                )
-        );
+        fotosOrdenadas.sort(Comparator.comparing(Foto::getOrden, Comparator.nullsLast(Comparator.naturalOrder())));
 
         List<String> fotos = new ArrayList<>();
 
         for (Foto foto : fotosOrdenadas) {
-            fotos.add(foto.getUrlFoto());
+            fotos.add("/api/v1/fotos/" + foto.getIdFoto());
         }
 
         Perfil perfil = prenda.getPerfil();
@@ -256,15 +251,10 @@ public class PrendaService implements IPrendaService{
 
                                             return prendaRepository.findAll(filtros, pageable)
                                                     .map(prenda -> {
-                                                        List<String> fotos =
-                                                                prendaRepository.fotos(prenda.getIdPrenda());
-
-                                                        String fotoPrincipal = null;
-
-                                                        if (!fotos.isEmpty()) {
-                                                            fotoPrincipal = fotos.get(0);
-                                                        }
-
+                                                        String fotoPrincipal = prenda.getFotos().stream()
+                                                                .min(Comparator.comparing(Foto::getOrden, Comparator.nullsLast(Comparator.naturalOrder())))
+                                                                .map(foto -> "/api/v1/fotos/" + foto.getIdFoto())
+                                                                .orElse(null);
                                                         return prendaMapper.aTarjeta(prenda, fotoPrincipal);
                                                     });
                                         }
@@ -285,8 +275,7 @@ public class PrendaService implements IPrendaService{
             throw new FechaNoValida("La fecha de inicio no puede ser posterior a la fecha de fin");
         }
 
-        List<InformePublicacionesProyeccion> resultados =
-                prendaRepository.obtenerInformePublicaciones(desde, hasta);
+        List<InformePublicacionesProyeccion> resultados = prendaRepository.obtenerInformePublicaciones(desde, hasta);
 
         List<InformePublicacionesDTO> informes = new ArrayList<>();
 

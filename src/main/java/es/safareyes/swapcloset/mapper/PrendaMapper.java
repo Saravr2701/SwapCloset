@@ -16,11 +16,7 @@ public interface PrendaMapper {
     @Mapping(target = "fotos", ignore = true)
     @Mapping(target = "solicitudes", ignore = true)
 
-
-
     Prenda toEntity(CrearPrendaDTO dto);
-
-
 
     @Mapping(target = "fotoPrincipal", source = "fotoPrincipal")
     PrendaTarjetaDTO aTarjeta(Prenda prenda, String fotoPrincipal);

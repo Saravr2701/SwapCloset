@@ -554,11 +554,21 @@ INSERT INTO valoracion (id_solicitud, id_perfil, comentario, fecha, puntuacion) 
 
 */
 
+DELETE FROM SwapCloset.foto
+WHERE id_prenda IN (3, 4, 5, 8)
+  AND url LIKE 'https://swapcloset.com/prendas/%';
+
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 UPDATE usuarios
 SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
 WHERE nombreusu = 'laura_g'
   AND contrasena NOT LIKE '{bcrypt}%';
+
+UPDATE SwapCloset.usuarios
+SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
+WHERE id IN (4, 6, 7)
+  AND contrasena NOT LIKE '{bcrypt}%'
+  AND contrasena NOT LIKE '$2%';
 	
 	
 	

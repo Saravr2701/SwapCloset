@@ -21,15 +21,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity
 
 public class SecurityConfig {
-
     @Bean
     PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     @Bean
-    AuthenticationManager authenticationManager(UsuarioAplicacionService detallesService,
-                                                PasswordEncoder passwordEncoder) {
+    AuthenticationManager authenticationManager(UsuarioAplicacionService detallesService, PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider proveedor = new DaoAuthenticationProvider(detallesService);
         proveedor.setPasswordEncoder(passwordEncoder);
         return new ProviderManager(proveedor);
@@ -44,6 +42,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/usuario/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/actividad").hasAnyAuthority("ADMINISTRADOR","MODERADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/prendas/prendasPaginadas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/fotos/*").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         new JwtAuthenticationFilter(jwtService, usuarioDetailsService),

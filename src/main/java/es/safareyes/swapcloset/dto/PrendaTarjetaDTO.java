@@ -5,5 +5,7 @@ public record PrendaTarjetaDTO (
         String titulo,
         String marca,
         String talla,
-        String fotoPrincipal
+        String fotoPrincipal,
+        Boolean permiteIntercambio,
+        Boolean permitePrestamo
 ){ }
