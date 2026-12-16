@@ -553,6 +553,12 @@ INSERT INTO valoracion (id_solicitud, id_perfil, comentario, fecha, puntuacion) 
 	ORDER BY mes DESC;
 
 */
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+UPDATE usuarios
+SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
+WHERE nombreusu = 'laura_g'
+  AND contrasena NOT LIKE '{bcrypt}%';
 	
 	
 	
