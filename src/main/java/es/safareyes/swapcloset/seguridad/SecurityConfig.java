@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/usuario/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/informes/actividad?desde=&hasta=").hasAuthority("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/informes/actividad").hasAuthority("ADMINISTRADOR")
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         new JwtAuthenticationFilter(jwtService, usuarioDetailsService),

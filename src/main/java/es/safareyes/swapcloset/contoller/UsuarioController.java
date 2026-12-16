@@ -24,6 +24,6 @@ public class UsuarioController {
 
     @PostMapping("/login")
     public TokenDTO login(@Valid @RequestBody LoginDTO dto){
-        return service.login();
+        return service.login(dto);
     }
 }

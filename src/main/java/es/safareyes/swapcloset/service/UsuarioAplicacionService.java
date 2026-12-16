@@ -9,16 +9,21 @@ import es.safareyes.swapcloset.modelos.RolUsuario;
 import es.safareyes.swapcloset.modelos.Usuario;
 import es.safareyes.swapcloset.repositorios.IUsuariosRepository;
 import es.safareyes.swapcloset.seguridad.JWTService;
+import lombok.AllArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+@Service
+@AllArgsConstructor
 public class UsuarioAplicacionService implements UserDetailsService {
 
     private IUsuariosRepository repository;
+    private PasswordEncoder passwordEncoder;
     private UsuarioMapper mapper;
     private JWTService jwt;
 

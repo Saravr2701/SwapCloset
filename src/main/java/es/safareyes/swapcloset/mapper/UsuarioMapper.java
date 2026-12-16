@@ -7,6 +7,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface UsuarioMapper {
-    @Mapping(target = "password", ignore = true)
+    @Mapping(target = "idUsuario", ignore = true)
+    @Mapping(target = "rol", ignore = true)
+    @Mapping(target = "contrasena", ignore = true)
+    @Mapping(target = "nombreusu", source = "nombreUsu")
     Usuario toEntity(UsuarioDTO dto);
 }
