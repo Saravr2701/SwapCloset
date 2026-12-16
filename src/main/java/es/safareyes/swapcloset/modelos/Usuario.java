@@ -34,6 +34,7 @@ public class Usuario implements UserDetails {
     @Column(name = "rol",nullable = false)
     private RolUsuario rol;
 
+    @ToString.Exclude
     @Column(name = "contrasena",nullable = false, length = 250)
     private String contrasena;
 
@@ -44,7 +45,7 @@ public class Usuario implements UserDetails {
 
     @Override
     public String getPassword() {
-        return "";
+        return this.contrasena;
     }
 
     @Override

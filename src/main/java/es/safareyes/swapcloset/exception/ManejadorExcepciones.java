@@ -3,6 +3,7 @@ package es.safareyes.swapcloset.exception;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -180,6 +181,17 @@ public class ManejadorExcepciones {
         problema.setDetail("El JSON contiene algún valor o formato no válido");
 
         return problema;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail credencialesIncorrectas(
+            BadCredentialsException e) {
+
+        return construir(
+                HttpStatus.UNAUTHORIZED,
+                "Credenciales incorrectas",
+                e.getMessage()
+        );
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)

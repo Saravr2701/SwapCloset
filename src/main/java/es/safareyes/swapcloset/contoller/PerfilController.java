@@ -3,8 +3,10 @@ package es.safareyes.swapcloset.contoller;
 import es.safareyes.swapcloset.dto.ModificarPerfilDTO;
 import es.safareyes.swapcloset.dto.PerfilesAfinesDTO;
 import es.safareyes.swapcloset.dto.VisualizarPerfilDTO;
+import es.safareyes.swapcloset.modelos.Usuario;
 import es.safareyes.swapcloset.service.IPerfilService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +21,8 @@ public class PerfilController {
     }
 
     @PutMapping("/me")
-    public void modificarPerfil(@RequestParam Integer idUsuario, @Valid @RequestBody ModificarPerfilDTO dto) {
-        perfilService.modificarPerfil(idUsuario, dto);
+    public void modificarPerfil(@AuthenticationPrincipal Usuario usuario, @Valid @RequestBody ModificarPerfilDTO dto) {
+        perfilService.modificarPerfil(usuario.getIdUsuario(), dto);
     }
 
     @GetMapping("/{id}")
