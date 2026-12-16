@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 
 public interface IUsuariosRepository extends JpaRepository<Usuario, Integer> {
     Usuario findUsuarioByNombreUsuEqualsIgnoreCase(String username);
+
+    Boolean existsByNombreUsuEqualsIgnoreCase(String nombreUsu);
 }
