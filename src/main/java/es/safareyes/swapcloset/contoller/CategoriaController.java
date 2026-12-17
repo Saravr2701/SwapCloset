@@ -1,5 +1,6 @@
 package es.safareyes.swapcloset.contoller;
 
+import es.safareyes.swapcloset.dto.CategoriaDTO;
 import es.safareyes.swapcloset.dto.MostrarNumPrendasPorCategoria;
 import es.safareyes.swapcloset.service.ICategoriaService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,5 +21,10 @@ public class CategoriaController {
     @GetMapping("/numPrendas")
     public List<MostrarNumPrendasPorCategoria> numPrendasPorCategoria(){
         return categoriaService.obtenerCantidadCategoria();
-    };
+    }
+
+    @GetMapping
+    public List<CategoriaDTO> listarCategorias() {
+        return categoriaService.listarCategorias();
+    }
 }

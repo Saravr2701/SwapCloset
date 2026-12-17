@@ -1,6 +1,8 @@
 package es.safareyes.swapcloset.service;
 
+import es.safareyes.swapcloset.dto.CategoriaDTO;
 import es.safareyes.swapcloset.dto.MostrarNumPrendasPorCategoria;
+import es.safareyes.swapcloset.modelos.Categoria;
 import es.safareyes.swapcloset.repositorios.CantidadCategoriaProyeccion;
 import es.safareyes.swapcloset.repositorios.ICategoriaRepository;
 import lombok.AllArgsConstructor;
@@ -32,5 +34,19 @@ public class CategoriaService implements ICategoriaService{
         }
 
         return categorias;
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoriaDTO> listarCategorias() {
+        List<Categoria> categorias = categoriaRepository.findAll();
+
+        List<CategoriaDTO> resultado = new ArrayList<>();
+
+        for (Categoria categoria : categorias) {
+            CategoriaDTO dto = new CategoriaDTO(categoria.getIdCategoria(), categoria.getNombre());
+
+            resultado.add(dto);
+        }
+        return resultado;
     }
 }
