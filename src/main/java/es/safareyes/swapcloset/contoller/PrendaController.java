@@ -13,6 +13,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("api/v1/prendas")
@@ -25,8 +27,10 @@ public class PrendaController {
     }
 
     @PostMapping("/crearPrenda")
-    public void crearPrenda (@AuthenticationPrincipal Usuario usuario, @Valid @RequestBody CrearPrendaDTO dto){
-        prendaService.crearPrenda(usuario.getIdUsuario(), dto);
+    public ResponseEntity<Integer> crearPrenda(@AuthenticationPrincipal Usuario usuario, @Valid @RequestBody CrearPrendaDTO dto) {
+        Integer idPrenda = prendaService.crearPrenda(usuario.getIdUsuario(), dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(idPrenda);
     }
 
     @PatchMapping("/eliminarPrendaLogico/{id}")
@@ -65,5 +69,12 @@ public class PrendaController {
                 idEstilo, ciudad, modalidad,
                 marca, color, pageable
         );
+    }
+
+    @PatchMapping("/{id}/publicarPrenda")
+    public ResponseEntity<Void> publicarPrenda(@PathVariable Integer id, @AuthenticationPrincipal Usuario usuario) {
+        prendaService.publicarPrenda(id, usuario.getIdUsuario());
+
+        return ResponseEntity.noContent().build();
     }
 }

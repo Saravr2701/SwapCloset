@@ -11,10 +11,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface IPrendaService {
-
-    void crearPrenda(Integer idUsuario,CrearPrendaDTO dto);
+    Integer crearPrenda(Integer idUsuario,CrearPrendaDTO dto);
     void eliminarPrendaLogico(Integer idPrenda, Integer idUsuario);
     void modificarPrenda(Integer id, ModificarPrendaDTO dto);
+    void publicarPrenda(Integer idPrenda, Integer idUsuario);
     MostrarDetallesPrendasDTO mostrarDetallesPrenda(Integer id);
     Page<PrendaTarjetaDTO> listarPrendas(
             Integer idCategoria,

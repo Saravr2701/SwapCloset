@@ -31,7 +31,7 @@ public class PrendaService implements IPrendaService{
     private IPerfilRepository perfilRepository;
     private IUsuariosRepository usuariosRepository;
 
-    public void crearPrenda(Integer idUsuario, CrearPrendaDTO dto){
+    public Integer crearPrenda(Integer idUsuario, CrearPrendaDTO dto){
         Prenda nuevaPrenda = prendaMapper.toEntity(dto);
 
         if (dto.permiteIntercambio().equals(false) && dto.permitePrestamo().equals(false)){
@@ -68,8 +68,8 @@ public class PrendaService implements IPrendaService{
         nuevaPrenda.setEstado(EstadoPrenda.BORRADOR);
 
         nuevaPrenda.setActivo(true);
-        
-        prendaRepository.save(nuevaPrenda);
+
+        return prendaRepository.save(nuevaPrenda).getIdPrenda();
     }
 
     @Transactional
@@ -291,5 +291,31 @@ public class PrendaService implements IPrendaService{
             informes.add(dto);
         }
         return informes;
+    }
+
+    @Transactional
+    public void publicarPrenda(Integer idPrenda, Integer idUsuario) {
+
+        Prenda prenda = prendaRepository.findById(idPrenda).orElseThrow(() -> new RelacionNoEncontrada("La prenda indicada no existe"));
+
+        if (!prenda.getPerfil().getUsuario().getIdUsuario().equals(idUsuario)) {
+            throw new BajaNoPermitida("La prenda solo puede ser publicada por su propietario");
+        }
+
+        if (!Boolean.TRUE.equals(prenda.getActivo())) {
+            throw new PrendaNoDisponible("La prenda está dada de baja");
+        }
+
+        if (prenda.getEstado() != EstadoPrenda.BORRADOR) {
+            throw new PrendaNoDisponible("Solo se pueden publicar prendas en borrador");
+        }
+
+        if (prenda.getFotos().isEmpty()) {
+            throw new PrendaNoDisponible("La prenda necesita al menos una fotografía");
+        }
+        prenda.setEstado(EstadoPrenda.DISPONIBLE);
+        prenda.setFechaPublicacion(LocalDate.now());
+
+        prendaRepository.save(prenda);
     }
 }
