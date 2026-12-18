@@ -29,12 +29,10 @@ public class FotoService implements IFotoService {
 
     @Transactional
     public void subirFoto(Integer idPrenda, Integer idUsuario, MultipartFile archivo) {
-
         Prenda prenda = prendaRepository.findById(idPrenda)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La prenda no existe"));
 
-        if (!prenda.getPerfil().getUsuario().getIdUsuario()
-                .equals(idUsuario)) {
+        if (!prenda.getPerfil().getUsuario().getIdUsuario().equals(idUsuario)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No eres el propietario de esta prenda");
         }
 
@@ -64,6 +62,12 @@ public class FotoService implements IFotoService {
         String nombre = UUID.randomUUID() + extension;
         Path destino = carpeta.resolve(nombre);
 
+        Integer orden = fotoRepository.findFirstByPrenda_IdPrendaOrderByOrdenDesc(idPrenda).map(foto -> foto.getOrden() + 1).orElse(1);
+
+        if (orden > 5) {
+            throw new IllegalArgumentException("Una prenda no puede tener más de 5 fotografías");
+        }
+
         try {
             if (ImageIO.read(archivo.getInputStream()) == null) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El archivo no es una imagen válida");
@@ -76,11 +80,6 @@ public class FotoService implements IFotoService {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "No se ha podido guardar la fotografía");
         }
 
-        Integer orden = fotoRepository
-                .findFirstByPrenda_IdPrendaOrderByOrdenDesc(idPrenda)
-                .map(foto -> foto.getOrden() + 1)
-                .orElse(1);
-
         Foto foto = new Foto();
         foto.setPrenda(prenda);
         foto.setOrden(orden);
@@ -89,7 +88,6 @@ public class FotoService implements IFotoService {
         fotoRepository.save(foto);
     }
 
-    @Override
     @Transactional(readOnly = true)
     public Resource obtenerFoto(Integer idFoto) {
         Foto foto = fotoRepository.findById(idFoto).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "La fotografía no existe"));
@@ -116,9 +114,7 @@ public class FotoService implements IFotoService {
             if (!recurso.exists() || !recurso.isReadable() || !Files.isRegularFile(ruta)) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No se encuentra el archivo de la fotografía");
             }
-
             return recurso;
-
         } catch (MalformedURLException e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "No se ha podido recuperar la fotografía");
         }
