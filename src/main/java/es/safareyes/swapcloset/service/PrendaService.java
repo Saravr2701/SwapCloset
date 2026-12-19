@@ -208,6 +208,7 @@ public class PrendaService implements IPrendaService{
         }
 
         DetallesUsuarioPrendaDTO usuario = new DetallesUsuarioPrendaDTO(
+                perfil.getUsuario().getIdUsuario(),
                 perfil.getUsuario().getNombreusu(),
                 perfil.getCiudad(),
                 reputacion,
@@ -215,12 +216,17 @@ public class PrendaService implements IPrendaService{
         );
 
         MostrarDetallesPrendasDTO dto = new MostrarDetallesPrendasDTO(
+                prenda.getIdPrenda(),
                 prenda.getTitulo(),
                 prenda.getDescripcion(),
                 prenda.getMarca(),
                 prenda.getTalla(),
                 prenda.getEstado(),
+                prenda.getCondicion(),
                 prenda.getColor(),
+                prenda.getCategoria().getNombre(),
+                prenda.getPermiteIntercambio(),
+                prenda.getPermitePrestamo(),
                 fotos,
                 usuario
         );
