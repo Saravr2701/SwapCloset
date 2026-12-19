@@ -64,6 +64,10 @@ public class Prenda {
     @JoinColumn(name = "id_categorias", nullable = false)
     private Categoria categoria;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_estilo")
+    private Estilo estilo;
+
     @OneToMany(mappedBy = "prenda", fetch = FetchType.LAZY)
     private Set<Foto> fotos = new HashSet<>();
 

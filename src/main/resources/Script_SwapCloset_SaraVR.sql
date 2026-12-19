@@ -170,8 +170,9 @@ CREATE TABLE recibe_mensaje (
 DROP TABLE IF EXISTS prenda CASCADE;
 CREATE TABLE prenda (
 	id SERIAL PRIMARY KEY,
-	id_categorias INT NOT NULL,
-	id_perfil INT NOT NULL,
+    id_categorias INT NOT NULL,
+    id_estilo INT,
+    id_perfil INT NOT NULL,
 	titulo VARCHAR (100),
 	descripcion VARCHAR (500),
 	marca VARCHAR (150),
@@ -188,9 +189,13 @@ CREATE TABLE prenda (
         REFERENCES categorias(id) 
         ON DELETE CASCADE,
     CONSTRAINT fk_prenda_perfil
-        FOREIGN KEY (id_perfil) 
-        REFERENCES perfil(id) 
-        ON DELETE CASCADE
+        FOREIGN KEY (id_perfil)
+            REFERENCES perfil(id)
+            ON DELETE CASCADE,
+    CONSTRAINT fk_prenda_estilo
+        FOREIGN KEY (id_estilo)
+            REFERENCES estilos(id)
+            ON DELETE SET NULL
 );
 
 DROP TABLE IF EXISTS foto CASCADE;
@@ -569,16 +574,3 @@ SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
 WHERE id IN (4, 6, 7)
   AND contrasena NOT LIKE '{bcrypt}%'
   AND contrasena NOT LIKE '$2%';
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
