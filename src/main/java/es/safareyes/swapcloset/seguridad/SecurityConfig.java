@@ -43,6 +43,8 @@ public class SecurityConfig {
                         .requestMatchers("/usuario/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/informes/actividad").hasAnyAuthority("ADMINISTRADOR","MODERADOR")
                         .requestMatchers(HttpMethod.GET, "/api/v1/prendas/prendasPaginadas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/estilos").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/fotos/*").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(

@@ -30,69 +30,38 @@ public class PrendaSpecifications {
             condiciones.add(cb.isNotEmpty(root.get("fotos")));
 
             if (idCategoria != null) {
-                condiciones.add(cb.equal(
-                        root.get("categoria").get("idCategoria"),
-                        idCategoria));
+                condiciones.add(cb.equal(root.get("categoria").get("idCategoria"), idCategoria));
             }
 
             if (talla != null && !talla.isBlank()) {
-                condiciones.add(cb.equal(
-                        cb.lower(root.get("talla")),
-                        talla.trim().toLowerCase()));
+                condiciones.add(cb.equal(cb.lower(root.get("talla")), talla.trim().toLowerCase()));
             }
 
             if (marca != null && !marca.isBlank()) {
-                condiciones.add(cb.equal(
-                        cb.lower(root.get("marca")),
-                        marca.trim().toLowerCase()));
+                condiciones.add(cb.equal(cb.lower(root.get("marca")), marca.trim().toLowerCase()));
             }
 
             if (color != null) {
-                condiciones.add(cb.equal(
-                        root.get("color"), color));
+                condiciones.add(cb.equal(root.get("color"), color));
             }
 
             if (condicion != null) {
-                condiciones.add(cb.equal(
-                        root.get("condicion"), condicion));
+                condiciones.add(cb.equal(root.get("condicion"), condicion));
             }
 
             if (idEstilo != null) {
-
-                Subquery<Integer> subconsulta =
-                        query.subquery(Integer.class);
-
-                Root<Perfil> perfil = subconsulta.from(Perfil.class);
-
-                Join<Perfil, Estilo> estilo =
-                        perfil.join("estilos");
-
-                subconsulta.select(perfil.get("idPerfil"))
-                        .where(
-                                cb.equal(
-                                        perfil.get("idPerfil"),
-                                        root.get("perfil").get("idPerfil")),
-                                cb.equal(
-                                        estilo.get("idEstilo"),
-                                        idEstilo)
-                        );
-
-                condiciones.add(cb.exists(subconsulta));
+                condiciones.add(cb.equal(root.get("estilo").get("idEstilo"), idEstilo));
             }
 
             if (ciudad != null && !ciudad.isBlank()) {
-                condiciones.add(cb.like(
-                        cb.lower(root.get("perfil").get("ciudad")),
-                        "%" + ciudad.trim().toLowerCase() + "%"));
+                condiciones.add(cb.like(cb.lower(root.get("perfil").get("ciudad")), "%" + ciudad.trim().toLowerCase() + "%"));
             }
 
             if (modalidad == TipoSolicitud.INTERCAMBIO) {
-                condiciones.add(cb.isTrue(
-                        root.get("permiteIntercambio")));
+                condiciones.add(cb.isTrue(root.get("permiteIntercambio")));
 
             } else if (modalidad == TipoSolicitud.PRESTAMO) {
-                condiciones.add(cb.isTrue(
-                        root.get("permitePrestamo")));
+                condiciones.add(cb.isTrue(root.get("permitePrestamo")));
             }
 
             return cb.and(condiciones.toArray(new Predicate[0]));

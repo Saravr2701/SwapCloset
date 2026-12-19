@@ -13,6 +13,7 @@ public interface PrendaMapper {
     @Mapping(target = "estado", ignore = true)
     @Mapping(target = "perfil", ignore = true)
     @Mapping(target = "categoria", ignore = true)
+    @Mapping(target = "estilo", ignore = true)
     @Mapping(target = "fotos", ignore = true)
     @Mapping(target = "solicitudes", ignore = true)
 

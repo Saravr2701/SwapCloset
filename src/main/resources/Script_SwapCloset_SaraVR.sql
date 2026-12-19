@@ -574,3 +574,8 @@ SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
 WHERE id IN (4, 6, 7)
   AND contrasena NOT LIKE '{bcrypt}%'
   AND contrasena NOT LIKE '$2%';
+
+INSERT INTO SwapCloset.foto (id_prenda, url, orden) VALUES
+    (3, 'd281f9c4-ce45-40d1-ad59-34b23b9bef02.png', 1),
+    (3, '2eb42193-6d0c-4a31-8c4e-77c0a1de5f0e.png', 2),
+    (4, '8b57e2eb-b055-4801-b397-a433916e5236.png', 1);

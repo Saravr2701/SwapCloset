@@ -28,6 +28,7 @@ public class PrendaService implements IPrendaService{
     private PrendaMapper prendaMapper;
     private IPrendaRepository prendaRepository;
     private ICategoriaRepository categoriaRepository;
+    private IEstilosRepository estilosRepository;
     private IPerfilRepository perfilRepository;
     private IUsuariosRepository usuariosRepository;
 
@@ -47,11 +48,15 @@ public class PrendaService implements IPrendaService{
         }
         nuevaPrenda.setCategoria(categoria);
 
+        Estilo estilo = estilosRepository.findById(dto.idEstilo()).orElse(null);
 
+        if (estilo == null) {
+            throw new RelacionNoEncontrada("El estilo introducido no existe");
+        }
 
-        Perfil perfil = perfilRepository
-                .findByUsuario_IdUsuario(idUsuario)
-                .orElse(null);
+        nuevaPrenda.setEstilo(estilo);
+
+        Perfil perfil = perfilRepository.findByUsuario_IdUsuario(idUsuario).orElse(null);
 
         if (perfil == null){
             throw new RelacionNoEncontrada("El perfil indicado no existe");

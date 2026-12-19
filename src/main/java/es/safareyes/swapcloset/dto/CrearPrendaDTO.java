@@ -33,5 +33,9 @@ public record CrearPrendaDTO(
 
         @NotNull(message = "La categoría es obligatoria")
         @Positive(message = "El id de la categoría debe ser positivo")
-        Integer idCategoria
+        Integer idCategoria,
+
+        @NotNull(message = "El estilo es obligatorio")
+        @Positive(message = "El id del estilo debe ser positivo")
+        Integer idEstilo
 ) {}
