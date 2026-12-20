@@ -25,6 +25,11 @@ public class PerfilController {
         perfilService.modificarPerfil(usuario.getIdUsuario(), dto);
     }
 
+    @GetMapping("/me")
+    public VisualizarPerfilDTO miPerfil(@AuthenticationPrincipal Usuario usuario) {
+        return perfilService.visualizarPerfil(usuario.getIdUsuario());
+    }
+
     @GetMapping("/{id}")
     public VisualizarPerfilDTO visualizarPerfil(@PathVariable Integer id){
         return perfilService.visualizarPerfil(id);
