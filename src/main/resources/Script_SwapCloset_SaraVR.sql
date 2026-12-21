@@ -571,11 +571,20 @@ WHERE nombreusu = 'laura_g'
 
 UPDATE SwapCloset.usuarios
 SET contrasena = '{bcrypt}' || crypt(contrasena, gen_salt('bf', 10))
-WHERE id IN (4, 6, 7)
+WHERE id IN (4, 6, 7, 5)
   AND contrasena NOT LIKE '{bcrypt}%'
   AND contrasena NOT LIKE '$2%';
 
 INSERT INTO SwapCloset.foto (id_prenda, url, orden) VALUES
     (3, 'd281f9c4-ce45-40d1-ad59-34b23b9bef02.png', 1),
     (3, '2eb42193-6d0c-4a31-8c4e-77c0a1de5f0e.png', 2),
-    (4, '8b57e2eb-b055-4801-b397-a433916e5236.png', 1);
+    (4, '8b57e2eb-b055-4801-b397-a433916e5236.png', 1),
+    (5, '77032a73-b815-46cd-b9dc-cb34fcd505b0.png', 1),
+    (8, 'ad887cc5-8e97-4f8e-a2e3-a28acee4986a.png', 1);
+
+UPDATE SwapCloset.prenda SET id_estilo = 1 WHERE id IN (1, 2, 3);
+UPDATE SwapCloset.prenda SET id_estilo = 2 WHERE id IN (4, 7, 8);
+UPDATE SwapCloset.prenda SET id_estilo = 4 WHERE id IN (5, 6);
+UPDATE SwapCloset.prenda
+SET id_categorias = 7
+WHERE id IN (1, 4);
