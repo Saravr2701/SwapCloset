@@ -34,8 +34,8 @@ public class PrendaController {
     }
 
     @PatchMapping("/eliminarPrendaLogico/{id}")
-    public void eliminarPrendaLogico(@PathVariable Integer id, @Valid @RequestBody BajaLogicaPrendaDTO dto){
-        prendaService.eliminarPrendaLogico(id, dto.idUsuario());
+    public void eliminarPrendaLogico(@PathVariable Integer id, @AuthenticationPrincipal Usuario usuario){
+        prendaService.eliminarPrendaLogico(id, usuario);
     }
 
     @PutMapping("{id}/modificarPrenda")

@@ -10,7 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import java.time.LocalDate;
@@ -39,9 +39,7 @@ public class PrendaService implements IPrendaService{
             throw new SinTipoSolicitud("La prenda necesita al menos un tipo de solicitud para ser creada");
         }
 
-        Categoria categoria = categoriaRepository
-                .findById(dto.idCategoria())
-                .orElse(null);
+        Categoria categoria = categoriaRepository.findById(dto.idCategoria()).orElse(null);
 
         if (categoria == null){
             throw new RelacionNoEncontrada("La categoria introducida no existe");
@@ -78,7 +76,7 @@ public class PrendaService implements IPrendaService{
     }
 
     @Transactional
-    public void eliminarPrendaLogico(Integer id, Integer idUsuario){
+    public void eliminarPrendaLogico(Integer id, Usuario usuario){
         Prenda nuevaPrenda = prendaRepository.findById(id).orElse(null);
         if(nuevaPrenda == null){
             throw new RelacionNoEncontrada("La prenda indicada no existe");
@@ -92,8 +90,12 @@ public class PrendaService implements IPrendaService{
             throw new BajaNoPermitida("La prenda indicada no se puede dar de baja porque está prestada");
         }
 
-        if(!nuevaPrenda.getPerfil().getUsuario().getIdUsuario().equals(idUsuario)){
-            throw new BajaNoPermitida("La prenda solo puede ser eliminada por el usuario propietario");
+        boolean esPropietario = nuevaPrenda.getPerfil().getUsuario().getIdUsuario().equals(usuario.getIdUsuario());
+
+        boolean esAdministradorOModerador = usuario.getRol() == RolUsuario.ADMINISTRADOR || usuario.getRol() == RolUsuario.MODERADOR;
+
+        if (!esPropietario && !esAdministradorOModerador) {
+            throw new AccessDeniedException("No tienes permiso para eliminar esta prenda");
         }
 
         if (FALSE.equals(nuevaPrenda.getActivo())) {
@@ -105,7 +107,6 @@ public class PrendaService implements IPrendaService{
         prendaRepository.save(nuevaPrenda);
 
         prendaRepository.cancelarSolicitudesPendientes(id);
-
     }
 
     @Transactional

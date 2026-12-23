@@ -46,6 +46,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/estilos").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/categorias").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/fotos/*").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/prendas/crearPrenda", "/api/v1/prendas/*/fotos", "/api/v1/solicitudes/crearSolicitud")
+                        .hasAuthority("USUARIO")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/prendas/*/publicarPrenda", "/api/v1/solicitudes/*/estado/cambiarEstadoSolicitud")
+                        .hasAuthority("USUARIO")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/usuarios/me")
+                        .hasAuthority("USUARIO")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/usuarios/me", "/api/v1/prendas/*/modificarPrenda")
+                        .hasAuthority("USUARIO")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/prendas/eliminarPrendaLogico/*")
+                        .hasAnyAuthority("USUARIO", "ADMINISTRADOR", "MODERADOR")
                         .anyRequest().authenticated())
                 .addFilterBefore(
                         new JwtAuthenticationFilter(jwtService, usuarioDetailsService),
